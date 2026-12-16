@@ -1,16 +1,17 @@
-## Hi there 👋
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Yash Dave, Full-stack developer building cinematic portfolio sites, based in Khandwa, India"></picture></p>
 
-<!--
-**yyash44/yyash44** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Git-style timeline of four recent updates"></picture></p>
 
-Here are some ideas to get you started:
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Technology stack logos and names"></picture></p>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<table><tbody><tr><td width="49%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="100%" alt="GitHub commits, pull requests, issues, stars, and repositories"></picture></td><td width="49%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="100%" alt="Programming language distribution shown as one hundred squares"></picture></td></tr></tbody></table>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Full-year contribution graph with streak totals"></picture></p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg"><img src="profile/cards/projects-heading-light.svg" width="100%" alt="Selected projects"></picture></p>
+
+<table><tbody><tr><td width="49%"><a href="https://github.com/yyash44/Incubyte_assessment_proj"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="100%" alt="Incubyte_assessment_proj: A full-stack event ticketing app with event search, admin tools, secure sign-in, and seat-aware booking."></picture></a></td><td width="49%"><a href="https://github.com/yyash44/AI-Driven-Event-Management-System"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="100%" alt="AI-Driven-Event-Management-System: An event platform pairing attendee and revenue tracking with a Gemini-powered assistant and scheduling agent."></picture></a></td></tr><tr><td width="49%"><a href="https://github.com/yyash44/yyash44.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="100%" alt="yyash44.github.io: A personal portfolio with interactive skill charts, animation, and a dynamic video background."></picture></a></td><td width="49%"><a href="https://github.com/yyash44/pythonproject"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="100%" alt="pythonproject: A Flask website presenting Yash Trading Company, its services, overview, and contact information."></picture></a></td></tr></tbody></table>
+
+<table><tbody><tr><td width="23%"><a href="https://www.instagram.com/REPLACE_ME"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" width="100%" alt="Instagram profile link"></picture></a></td><td width="23%"><a href="https://github.com/yyash44"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" width="100%" alt="GitHub profile link"></picture></a></td><td width="23%"><a href="https://www.linkedin.com/in/REPLACE_ME"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><img src="profile/cards/link-3-light.svg" width="100%" alt="LinkedIn profile link"></picture></a></td><td width="23%"><a href="mailto:REPLACE_ME@example.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><img src="profile/cards/link-4-light.svg" width="100%" alt="Email profile link"></picture></a></td></tr></tbody></table>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main, Everything up-to-date"></picture></p>

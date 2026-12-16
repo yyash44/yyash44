@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="120" viewBox="0 0 1280 120" role="img">
+  <title>Yash Dave profile card</title>
+  <defs>
+    <linearGradient id="sweep-gradient" x1="0" x2="1">
+      <stop offset="0" stop-color="#E1141A" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FF5A5E" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#E1141A" stop-opacity="0"/>
+    </linearGradient>
+    <style><![CDATA[
+      @font-face{font-family:JetBrainsMono;src:url(data:font/woff2;base64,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) format('woff2');font-weight:400}
+      .txt{font-family:JetBrainsMono,monospace}
+      .motion,.flip{transform-box:fill-box;transform-origin:center}
+      .motion{animation:tile-cycle 12s ease-in-out infinite}
+      .flip{animation:flip-cycle 12s ease-in-out infinite}
+      .streak-highlight{animation:streak-cycle 12s ease-in-out infinite}
+      .sweep{animation:sweep-cycle 12s ease-in-out infinite}
+      @keyframes tile-cycle{0%,53%,100%{opacity:1;transform:translateY(0)}61%{opacity:.08;transform:translateY(-3px)}69%{opacity:.08;transform:translateY(2px)}88%{opacity:1;transform:translateY(0)}}
+      @keyframes flip-cycle{0%,53%,100%{opacity:1;transform:rotateY(0deg)}61%{opacity:0;transform:rotateY(90deg)}69%{opacity:0;transform:rotateY(90deg)}88%{opacity:1;transform:rotateY(0deg)}}
+      @keyframes streak-cycle{0%,53%,100%{opacity:.7}61%,69%{opacity:0}88%{opacity:.9}}
+      @keyframes sweep-cycle{0%,54%{opacity:0;transform:translateX(-220px)}62%{opacity:.7;transform:translateX(900px)}68%,100%{opacity:0;transform:translateX(900px)}}
+      @media(prefers-reduced-motion:reduce){.motion,.flip,.streak-highlight,.sweep{animation:none!important;opacity:1!important;transform:none!important}}
+    ]]></style>
+  </defs>
+  <rect x="0" y="0" width="1280" height="120" rx="22" fill="#140A0B" />
+  <rect x="1" y="1" width="1278" height="118" rx="21" fill="none" stroke="#2E1A1C" stroke-width="2"/>
+  <text class="txt" x="50" y="57" font-size="16" fill="#A98F8B" >SELECTED PROJECTS</text><text class="txt" x="50" y="85" font-size="11" fill="#FBF3EC" >A few things I have been building</text><text class="txt" x="1228" y="67" font-size="10" fill="#FF5A5E" text-anchor="end">4 REPOSITORIES</text>
+</svg>

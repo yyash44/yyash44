@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="110" viewBox="0 0 280 110" role="img">
+  <title>Yash Dave profile card</title>
+  <defs>
+    <linearGradient id="sweep-gradient" x1="0" x2="1">
+      <stop offset="0" stop-color="#E1141A" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FF5A5E" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#E1141A" stop-opacity="0"/>
+    </linearGradient>
+    <style><![CDATA[
+      @font-face{font-family:JetBrainsMono;src:url(data:font/woff2;base64,d09GMgABAAAAAARkABAAAAAACPwAAAQLAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbHhwoBmA/U1RBVF4AZBEICoZAhRMLIAABNgIkAyAEIAWEPgcgDAcbFwfIngNuuzEcpx7DiA/6oV/VGm0PMcbDf2Pf7nsz32YQtUzauAkRiYRE3a3gIVGKyukkSIRCKCb/v87fzcfMK/Yae6lp6qmo/hHXmcPEYVlhcxvFJ5yIdm0TnWqACYcBUXhv8P0PgAz7j3unjYVp+EeYSJRx9JrT1rK5aE2gLJF4bSvqomgs0DSwyNYwdkFLPLvAHEAKYa4QaNZYiZjWWdwwVYX//wEQaLbZbKzh2fkn3qrAbOjSq+YZ4hQMyBuRF8B+NjkugWgwAMmEyRs+0L4F4K0NPPPPvweUP7FnAxAPXj8GuS2fYYNJQhhLLDEBW4xdz+ZaBHDtxkvEHGGbxSYrQsYCgEBBRo17IF8CmV0blwDiPUiUiVWB95voCLDAXBOwAWZk4cDz/ApELdFGcL/2/2dvvPLCc888LZimEEN8c8B7P+uARcB3YhoAVEARFjmJsbPFmTanbZkzc7ho0exZk/mT8aI+qd98CDMfH+iIm58M/fRTheTHxOyj6S0gtHDNNYdDyJwk/eqRR4+IMvv4cRvXw4fQeNSNB5AzDwcooqdwJNB79uyl11Za9uD6FtDValdlrHM948UrIyC9tkuXC02nSD3kPfqYKNOK1ipeo71l4bKKTndgusDFS7muHnlEUPG6hOGjPgg/u52qJQOibUbLFsecU+5duz2IEgeje7n9jhFtwCq1wUSPbB0VJqVSllR1IdWrvPndVufWCWYeot8N3vtjildpYE9wbJ8kwpqwJAzOhnFUJA6zAsVghDBLmSnMIcRwlHCO/3ydEUeiIghXULxXCM8Ex3sH5Pd52Xn+gKeHZnH2IRMPQnuvaksnGsYcG6/4EtbL2pIJ2ZuuwO7gyD7RMkxROCJUAOrNbAHCNNaBKEyZKNeMVDQE2BtC/aBJSmRRzMpi0hzN6Z3jp5HOQFI6PTpdc7x3bFwiDdMmS55dcIkuHJW2ZQcPKTidCnFaxSH4f/j8e/7WYdidTLEWny/MV6u0pBpp1cZBEoUqAARybw3Ufr6KzlF/HZfyBT6/a1fQ5r3z/afy/+70T3iHoQTBf4UqaGD8W98GCKYiivMFYSlRfmF5TUKEhITIXwUC89039tBw6HZForuhiDrBSz8SdljjBTvN84FdTDnDrvbIsAdWseBDu6znCOZYVlOnMMT8Kmr7pxaYjmOqyuIqjFriSvKSfNLysnJaTNJasIa4vIomq6qKql14aVltJXENXmkNTXlVFWuJ7Cayz77hurWcy9rcAd2FmGBo8fxM6QsqOCdU09c4onCrqr2OaS13gZguY8sKR1VsVUFacugwVltLTlWjk2rrlKaWWiZbZY89svKN2doSdku69mZ7Fmh1z3E920xg8vc/TQSE6Kfxf/8mHgc=) format('woff2');font-weight:400}
+      .txt{font-family:JetBrainsMono,monospace}
+      .motion,.flip{transform-box:fill-box;transform-origin:center}
+      .motion{animation:tile-cycle 12s ease-in-out infinite}
+      .flip{animation:flip-cycle 12s ease-in-out infinite}
+      .streak-highlight{animation:streak-cycle 12s ease-in-out infinite}
+      .sweep{animation:sweep-cycle 12s ease-in-out infinite}
+      @keyframes tile-cycle{0%,53%,100%{opacity:1;transform:translateY(0)}61%{opacity:.08;transform:translateY(-3px)}69%{opacity:.08;transform:translateY(2px)}88%{opacity:1;transform:translateY(0)}}
+      @keyframes flip-cycle{0%,53%,100%{opacity:1;transform:rotateY(0deg)}61%{opacity:0;transform:rotateY(90deg)}69%{opacity:0;transform:rotateY(90deg)}88%{opacity:1;transform:rotateY(0deg)}}
+      @keyframes streak-cycle{0%,53%,100%{opacity:.7}61%,69%{opacity:0}88%{opacity:.9}}
+      @keyframes sweep-cycle{0%,54%{opacity:0;transform:translateX(-220px)}62%{opacity:.7;transform:translateX(900px)}68%,100%{opacity:0;transform:translateX(900px)}}
+      @media(prefers-reduced-motion:reduce){.motion,.flip,.streak-highlight,.sweep{animation:none!important;opacity:1!important;transform:none!important}}
+    ]]></style>
+  </defs>
+  <rect x="0" y="0" width="280" height="110" rx="22" fill="#140A0B" />
+  <rect x="1" y="1" width="278" height="108" rx="21" fill="none" stroke="#2E1A1C" stroke-width="2"/>
+  <rect x="12" y="12" width="256" height="86" rx="14" fill="#140A0B" class="motion" style="animation-delay:0.004s" stroke="#2E1A1C" stroke-width="1.5"/><rect x="27" y="30" width="48" height="48" rx="12" fill="#9A1218" /><svg x="39" y="42" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#140A0B" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><text class="txt" x="92" y="56" font-size="12" fill="#FBF3EC" >GITHUB</text><text class="txt" x="92" y="75" font-size="9" fill="#A98F8B" >OPEN PROFILE</text>
+</svg>

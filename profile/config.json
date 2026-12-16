@@ -1,0 +1,79 @@
+{
+  "username": "yyash44",
+  "name": "Yash Dave",
+  "role": "Full-stack developer",
+  "location": "Khandwa, India",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    "Building animated, data-driven profile cards",
+    "Exploring full-stack product engineering and practical AI",
+    "Shipped an AI-assisted event management platform",
+    "Started building with code in 2024"
+  ],
+  "stack": [
+    { "name": "React", "icon": "siReact" },
+    { "name": "TypeScript", "icon": "siTypescript" },
+    { "name": "JavaScript", "icon": "siJavascript" },
+    { "name": "Node.js", "icon": "siNodedotjs" },
+    { "name": "Express", "icon": "siExpress" },
+    { "name": "MongoDB", "icon": "siMongodb" },
+    { "name": "Python", "icon": "siPython" },
+    { "name": "Flask", "icon": "siFlask" },
+    { "name": "HTML", "icon": "siHtml5" },
+    { "name": "CSS", "icon": "siCss" },
+    { "name": "Bootstrap", "icon": "siBootstrap" },
+    { "name": "Google Gemini", "icon": "siGooglegemini" }
+  ],
+  "projects": [
+    {
+      "name": "Incubyte_assessment_proj",
+      "url": "https://github.com/yyash44/Incubyte_assessment_proj",
+      "description": "A full-stack event ticketing app with event search, admin tools, secure sign-in, and seat-aware booking.",
+      "language": "TypeScript",
+      "tags": ["React", "Express", "MongoDB"]
+    },
+    {
+      "name": "AI-Driven-Event-Management-System",
+      "url": "https://github.com/yyash44/AI-Driven-Event-Management-System",
+      "description": "An event platform pairing attendee and revenue tracking with a Gemini-powered assistant and scheduling agent.",
+      "language": "JavaScript",
+      "tags": ["Gemini AI", "MongoDB", "Full stack"]
+    },
+    {
+      "name": "yyash44.github.io",
+      "url": "https://github.com/yyash44/yyash44.github.io",
+      "description": "A personal portfolio with interactive skill charts, animation, and a dynamic video background.",
+      "language": "HTML",
+      "tags": ["Portfolio", "CSS", "JavaScript"]
+    },
+    {
+      "name": "pythonproject",
+      "url": "https://github.com/yyash44/pythonproject",
+      "description": "A Flask website presenting Yash Trading Company, its services, overview, and contact information.",
+      "language": "HTML",
+      "tags": ["Python", "Flask", "Bootstrap"]
+    }
+  ],
+  "links": [
+    { "label": "Instagram", "icon": "siInstagram", "url": "https://www.instagram.com/hyyyyashh" },
+    { "label": "GitHub", "icon": "siGithub", "url": "https://github.com/yyash44" },
+    { "label": "LinkedIn", "icon": "linkedinLine", "url": "https://www.linkedin.com/in/yash-dave-yy4488" },
+    { "label": "Email", "icon": "siGmail", "url": "mailto:yashdave7000gmail.com" }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
