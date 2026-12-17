@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Yash Dave, Full-stack developer, based in Khandwa, India"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Yash Dave, Full-stack web product developer, based in Khandwa, India"></picture></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Git-style timeline of four recent updates"></picture></p>
 
@@ -6,7 +6,7 @@
 
 <table><tbody><tr><td width="49%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="100%" alt="GitHub commits, pull requests, issues, stars, and repositories"></picture></td><td width="49%"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="100%" alt="Programming language distribution shown as one hundred squares"></picture></td></tr></tbody></table>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Full-year contribution graph with streak totals"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Animated yearly contribution graph with a fish eating empty days"></picture></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg"><img src="profile/cards/projects-heading-light.svg" width="100%" alt="Selected projects"></picture></p>
 

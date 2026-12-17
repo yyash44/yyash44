@@ -1,14 +1,13 @@
 {
   "username": "yyash44",
   "name": "Yash Dave",
-  "role": "Full-stack developer",
+  "role": "Full-stack web product developer",
   "location": "Khandwa, India",
-  "avatar": "profile/avatar.jpg",
   "about": [
-    "Building animated, data-driven profile cards",
-    "Exploring full-stack product engineering and practical AI",
-    "Shipped an AI-assisted event management platform",
-    "Started building with code in 2024"
+    "Building full-stack web products",
+    "Creating event tools with React, Node.js, and MongoDB",
+    "Exploring practical AI integrations",
+    "Coding since 2024"
   ],
   "stack": [
     { "name": "React", "icon": "siReact" },

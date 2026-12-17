@@ -2,7 +2,6 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
 import subsetFont from 'subset-font';
 import * as simpleIcons from 'simple-icons';
 
@@ -36,7 +35,9 @@ function createSampleData() {
   const end = new Date(Date.UTC(currentYear, today.getUTCMonth(), today.getUTCDate()));
   const start = new Date(Date.UTC(currentYear, 0, 1));
   const calendar = [];
-  for (let date = start; date <= end; date.setUTCDate(date.getUTCDate() + 1)) {
+  for (let offset = 0; ; offset++) {
+    const date = new Date(start.getTime() + offset * 86400000);
+    if (date > end) break;
     const day = date.getUTCDay();
     const n = Math.floor((date.getTime() - start.getTime()) / 86400000);
     const count = (n * 17 + day * 11) % 9 < 4 ? (n * 7 + day * 3) % 6 + 1 : 0;
@@ -100,11 +101,13 @@ function cardShell(width, height, palette, body) {
       .flip{animation:flip-cycle 12s ease-in-out infinite}
       .streak-highlight{animation:streak-cycle 12s ease-in-out infinite}
       .sweep{animation:sweep-cycle 12s ease-in-out infinite}
+      .fish-tail{transform-box:fill-box;transform-origin:center;animation:fish-tail .45s ease-in-out infinite alternate}
       @keyframes tile-cycle{0%,53%,100%{opacity:1;transform:translateY(0)}61%{opacity:.08;transform:translateY(-3px)}69%{opacity:.08;transform:translateY(2px)}88%{opacity:1;transform:translateY(0)}}
       @keyframes flip-cycle{0%,53%,100%{opacity:1;transform:rotateY(0deg)}61%{opacity:0;transform:rotateY(90deg)}69%{opacity:0;transform:rotateY(90deg)}88%{opacity:1;transform:rotateY(0deg)}}
       @keyframes streak-cycle{0%,53%,100%{opacity:.7}61%,69%{opacity:0}88%{opacity:.9}}
       @keyframes sweep-cycle{0%,54%{opacity:0;transform:translateX(-220px)}62%{opacity:.7;transform:translateX(900px)}68%,100%{opacity:0;transform:translateX(900px)}}
-      @media(prefers-reduced-motion:reduce){.motion,.flip,.streak-highlight,.sweep{animation:none!important;opacity:1!important;transform:none!important}}
+      @keyframes fish-tail{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+      @media(prefers-reduced-motion:reduce){.motion,.flip,.streak-highlight,.sweep,.fish-swim,.fish-tail,.fish-food{animation:none!important;opacity:1!important;transform:none!important}}
     ]]></style>
   </defs>
   ${rect(0, 0, width, height, palette.card, 22)}
@@ -145,38 +148,6 @@ function languageColor(language, fallback) {
   return repoLanguage?.languageColor ?? fallback;
 }
 
-async function avatarPixels() {
-  const file = resolve(root, config.avatar);
-  const image = sharp(file);
-  const metadata = await image.metadata();
-  const side = Math.min(metadata.width, metadata.height, 640);
-  const left = Math.floor((metadata.width - side) / 2);
-  const top = Math.floor(Math.max(0, metadata.height * 0.015));
-  const cropSide = Math.min(side, metadata.height - top);
-  const { data: pixels } = await image
-    .extract({ left, top, width: cropSide, height: cropSide })
-    .resize(40, 40, { fit: 'cover' })
-    .greyscale()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  return pixels;
-}
-
-function blendHex(a, b, amount) {
-  const start = [1, 3, 5].map((offset) => parseInt(a.slice(offset, offset + 2), 16));
-  const end = [1, 3, 5].map((offset) => parseInt(b.slice(offset, offset + 2), 16));
-  return `#${start.map((value, index) => Math.round(value + (end[index] - value) * amount).toString(16).padStart(2, '0')).join('')}`;
-}
-
-function sevenPortraitShades(palette) {
-  const stops = [...palette.squares].reverse();
-  return Array.from({ length: 7 }, (_, index) => {
-    const position = index / 6 * (stops.length - 1);
-    const low = Math.floor(position);
-    return blendHex(stops[low], stops[Math.min(low + 1, stops.length - 1)], position - low);
-  });
-}
-
 const glyphs = {
   A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
   D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
@@ -187,33 +158,15 @@ const glyphs = {
   Y: ['10001', '10001', '01010', '00100', '00100', '00100', '00100']
 };
 
-async function buildHeader(palette) {
-  const pixels = await avatarPixels();
-  const portraitColors = sevenPortraitShades(palette);
-  const cell = 8;
-  const gap = 2;
-  const startX = 58;
-  const startY = 10;
-  let body = text('CONTRIBUTION PORTRAIT', 58, 405, 11, palette.secondary);
-  for (let row = 0; row < 40; row++) {
-    for (let column = 0; column < 40; column++) {
-      const dx = (column + 0.5 - 20) / 20;
-      const dy = (row + 0.5 - 20) / 20;
-      const insideFace = (dx * dx) / 0.9 + (dy * dy) / 1.0 <= 1;
-      const brightness = pixels[row * 40 + column];
-      const shade = Math.min(6, Math.floor((brightness / 256) * 7));
-      const fill = insideFace ? portraitColors[shade] : palette.card;
-      body += animatedRect(startX + column * (cell + gap), startY + row * (cell + gap), cell, cell, fill, 2, row * 40 + column);
-    }
-  }
-
-  const graphX = 580;
+function buildHeader(palette) {
+  let body = '';
+  const graphX = 790;
   const graphY = 60;
   const graphCell = 8;
   const graphGap = 7;
   let squareIndex = 0;
-  for (let row = 0; row < 19; row++) {
-    for (let column = 0; column < 39; column++) {
+  for (let row = 0; row < 13; row++) {
+    for (let column = 0; column < 27; column++) {
       const seed = (column * 31 + row * 17 + 13) % 23;
       const fill = seed < 4 ? palette.squares[seed] : palette.border;
       body += animatedRect(graphX + column * (graphCell + graphGap), graphY + row * (graphCell + graphGap), graphCell, graphCell, fill, 2, squareIndex++);
@@ -223,7 +176,7 @@ async function buildHeader(palette) {
   const pixelName = config.name.toUpperCase();
   const pixelCell = 9;
   const pixelGap = 3;
-  const nameX = 610;
+  const nameX = 58;
   const nameY = 145;
   let charOffset = 0;
   let characterIndex = 0;
@@ -244,9 +197,9 @@ async function buildHeader(palette) {
     charOffset += 5 * (pixelCell + 2) + pixelGap;
   }
   body += `<rect class="sweep" x="${nameX - 18}" y="${nameY - 16}" width="${charOffset}" height="124" fill="url(#sweep-gradient)" pointer-events="none"/>`;
-  body += text(config.role, 610, 300, 17, palette.text);
-  body += text(config.location, 610, 337, 15, palette.secondary);
-  body += text('FULL-STACK / WEB / PRODUCT', 610, 380, 11, palette.secondary);
+  body += text(config.role, 58, 300, 17, palette.text);
+  body += text(config.location, 58, 337, 15, palette.secondary);
+  body += text('FULL-STACK WEB PRODUCTS / PRACTICAL AI', 58, 380, 11, palette.secondary);
   return body;
 }
 
@@ -434,6 +387,9 @@ function buildStreak(palette) {
   const gap = 4;
   const startX = 52;
   const startY = 80;
+  const weeks = cells.length / 7;
+  const travelDistance = (weeks - 1) * (cell + gap);
+  const foodRules = [`@keyframes fish-swim{from{transform:translateX(0)}to{transform:translateX(${travelDistance}px)}}`];
   const longestDays = new Set();
   if (streak.longest && streak.longestStart !== 'No streak yet') {
     const start = Date.parse(`${streak.longestStart}T00:00:00Z`);
@@ -451,12 +407,24 @@ function buildStreak(palette) {
     const fill = palette.squares[intensity];
     const stroke = isLongest ? palette.squares[4] : 'none';
     const thickness = isLongest ? 'stroke-width="2.5"' : '';
-    body += animatedRect(startX + week * (cell + gap), startY + row * (cell + gap), cell, cell, fill, 2, index, `data-date="${day.date}" ${stroke !== 'none' ? `stroke="${stroke}" ${thickness}` : ''}`);
+    const x = startX + week * (cell + gap);
+    const y = startY + row * (cell + gap);
+    if (row === 6 && count === 0) {
+      const foodIndex = foodRules.length;
+      const eatenAt = Math.max(1, Math.min(97, (week / Math.max(1, weeks - 1)) * 100));
+      foodRules.push(`@keyframes fish-food-${foodIndex}{0%,${eatenAt.toFixed(2)}%{opacity:1}${Math.min(eatenAt + 1, 98).toFixed(2)}%,98%{opacity:0}99%,100%{opacity:1}}`);
+      body += `<circle class="fish-food fish-food-${foodIndex}" cx="${x + cell / 2}" cy="${y + cell / 2}" r="2.5" fill="${palette.squares[2]}" style="animation:fish-food-${foodIndex} 28s linear infinite" data-date="${day.date}"/>`;
+    } else {
+      body += animatedRect(x, y, cell, cell, fill, 2, index, `data-date="${day.date}" ${stroke !== 'none' ? `stroke="${stroke}" ${thickness}` : ''}`);
+    }
     if (isLongest) {
       const step = Math.floor((Date.parse(`${day.date}T00:00:00Z`) - Date.parse(`${streak.longestStart}T00:00:00Z`)) / 86400000);
-      body += rect(startX + week * (cell + gap), startY + row * (cell + gap), cell, cell, palette.squares[4], 2, `class="streak-highlight" style="animation-delay:${(step * 0.1).toFixed(2)}s"`);
+      body += rect(x, y, cell, cell, palette.squares[4], 2, `class="streak-highlight" style="animation-delay:${(step * 0.1).toFixed(2)}s"`);
     }
   });
+  body = `<style>${foodRules.join('')}</style>${body}`;
+  const fishY = startY + 6 * (cell + gap) + cell / 2;
+  body += `<g class="fish-swim" style="animation:fish-swim 28s linear infinite"><g transform="translate(${startX - 31} ${fishY})"><ellipse cx="17" cy="0" rx="14" ry="7" fill="${palette.squares[3]}"/><path class="fish-tail" d="M8 0L-3 -8V8Z" fill="${palette.squares[4]}"/><circle cx="25" cy="-2" r="1.3" fill="${palette.card}"/><path d="M30 1l3 1" stroke="${palette.text}" stroke-width="1.5" stroke-linecap="round"/></g></g>`;
   body += text('SUN', 52, 225, 9, palette.secondary);
   body += text('MON', 52, 242, 9, palette.secondary);
   body += text(String(year), 850, 224, 9, palette.secondary);
@@ -530,7 +498,7 @@ const cards = [
   { id: 'stack', width: 1280, height: 315, alt: 'Technology stack logos and names', body: (palette) => buildStack(palette) },
   { id: 'stats', width: 630, height: 330, alt: 'GitHub commits, pull requests, issues, stars, and repositories', body: (palette) => buildStats(palette) },
   { id: 'languages', width: 630, height: 330, alt: 'Programming language distribution shown as one hundred squares', body: (palette) => buildLanguages(palette) },
-  { id: 'streak', width: 1280, height: 300, alt: 'Full-year contribution graph with streak totals', body: (palette) => buildStreak(palette) },
+  { id: 'streak', width: 1280, height: 300, alt: 'Animated yearly contribution graph with a fish eating empty days', body: (palette) => buildStreak(palette) },
   { id: 'projects-heading', width: 1280, height: 120, alt: 'Selected projects', body: (palette) => buildProjectsHeading(palette) },
   ...config.projects.map((project, index) => ({
     id: `project-${index + 1}`,
