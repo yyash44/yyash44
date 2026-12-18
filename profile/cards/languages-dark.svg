@@ -15,11 +15,13 @@
       .flip{animation:flip-cycle 12s ease-in-out infinite}
       .streak-highlight{animation:streak-cycle 12s ease-in-out infinite}
       .sweep{animation:sweep-cycle 12s ease-in-out infinite}
+      .fish-tail{transform-box:fill-box;transform-origin:center;animation:fish-tail .45s ease-in-out infinite alternate}
       @keyframes tile-cycle{0%,53%,100%{opacity:1;transform:translateY(0)}61%{opacity:.08;transform:translateY(-3px)}69%{opacity:.08;transform:translateY(2px)}88%{opacity:1;transform:translateY(0)}}
       @keyframes flip-cycle{0%,53%,100%{opacity:1;transform:rotateY(0deg)}61%{opacity:0;transform:rotateY(90deg)}69%{opacity:0;transform:rotateY(90deg)}88%{opacity:1;transform:rotateY(0deg)}}
       @keyframes streak-cycle{0%,53%,100%{opacity:.7}61%,69%{opacity:0}88%{opacity:.9}}
       @keyframes sweep-cycle{0%,54%{opacity:0;transform:translateX(-220px)}62%{opacity:.7;transform:translateX(900px)}68%,100%{opacity:0;transform:translateX(900px)}}
-      @media(prefers-reduced-motion:reduce){.motion,.flip,.streak-highlight,.sweep{animation:none!important;opacity:1!important;transform:none!important}}
+      @keyframes fish-tail{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+      @media(prefers-reduced-motion:reduce){.motion,.flip,.streak-highlight,.sweep,.fish-swim,.fish-tail,.fish-food{animation:none!important;opacity:1!important;transform:none!important}}
     ]]></style>
   </defs>
   <rect x="0" y="0" width="630" height="330" rx="22" fill="#140A0B" />
